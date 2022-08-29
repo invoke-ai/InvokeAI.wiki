@@ -1,3 +1,5 @@
+Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as my (long-suffering) test subject.
+
 ## Install
 
 1. Install [latest Python 3.10][] for Windows
