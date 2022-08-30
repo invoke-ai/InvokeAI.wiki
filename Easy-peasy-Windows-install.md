@@ -44,7 +44,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         pudb==2019.2
         pytorch-lightning==1.4.2
         streamlit==1.12.0
-        # "transformers" doesn't seem to work...
+        # Regular "taming-transformers" doesn't seem to work
         taming-transformers-rom1504==0.0.6
         test-tube>=0.7.5
         torch-fidelity==0.3.0
