@@ -19,7 +19,7 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
              1. Run the install
 
 1. Install [Git for Windows][]  
-This is on a separate page, as it would make this page ridiculously long otherwise
+This is on a [separate page][], as it would make this page ridiculously long otherwise
 1. Install [Windows Terminal][][1]
 1. Install [Powershell 7][] with defaults (get the 'x64' version)
 1. Open Windows Terminal (you *should* be in a Powershell 7 session by default)
@@ -98,6 +98,7 @@ This is on a separate page, as it would make this page ridiculously long otherwi
 [here]: https://www.nvidia.com/Download/index.aspx
 [latest Python 3.10]: https://www.python.org/downloads/windows
 [Git for Windows]: https://gitforwindows.org
+[separate page]: https://github.com/lstein/stable-diffusion/wiki/Install-Git-for-Windows
 [Windows Terminal]: https://aka.ms/terminal
 [Powershell 7]: https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.2#msi
 [#8 from the main Windows install instructions]: https://github.com/lstein/stable-diffusion#windows
