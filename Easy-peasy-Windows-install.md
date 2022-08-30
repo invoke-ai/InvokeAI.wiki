@@ -91,7 +91,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
 1. When Stability.ai releases model updates, simply download the new one and
    overwrite the existing one
 
-[1] command.com/cmd.exe/Powershell are "shells" - text-based programs which
+[1] command.com/cmd.exe/"Command Prompt"/Powershell are "shells" - text-based programs which
     accept input and produce output. Windows Terminal and the old default
     "Windows Console Host" (which was completely invisible to users) are
     "terminals" - GUI programs which **host** shells. The equivalents outside of
