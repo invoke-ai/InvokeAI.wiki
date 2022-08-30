@@ -1,3 +1,5 @@
+**_Check_** "Add a Git Bash Profile to Windows Terminal"
+
 These are in order. If what you see doesn't match one of these, just take the defaults
 
 * ![Git_setup_1](https://user-images.githubusercontent.com/337875/187322438-4105ec4f-9370-4b8d-9a43-e06d5ee2a62c.png)
