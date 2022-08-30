@@ -20,7 +20,7 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
 
 1. Install [Git for Windows][]  
 This is on a separate page, as it would make this page ridiculously long otherwise
-1. Install [Windows Terminal][]<sup id="a1">[¹](#f1)</sup>
+1. Install [Windows Terminal][][1]
 1. Install [Powershell 7][] with defaults (get the 'x64' version)
 1. Open Windows Terminal (you *should* be in a Powershell 7 session by default)
 1. Run the following
@@ -88,12 +88,12 @@ This is on a separate page, as it would make this page ridiculously long otherwi
 1. When Stability.ai releases model updates, simply download the new one and
    overwrite the existing one
 
-<b id="f1">¹</b> command.com/cmd.exe/Powershell are "shells" - text-based programs which
+[1] command.com/cmd.exe/Powershell are "shells" - text-based programs which
     accept input and produce output. Windows Terminal and the old default
     "Windows Console Host" (which was completely invisible to users) are
     "terminals" - GUI programs which **host** shells. The equivalents outside of
     Windows, generally speaking, are bash/zsh/csh/ksh/etc. (shells) and a
-    million different terminals: xterm/konsole/iterm/kitty/etc. etc. etc.[↩](#a1)
+    million different terminals: xterm/konsole/iterm/kitty/etc. etc. etc.
 
 [here]: https://www.nvidia.com/Download/index.aspx
 [latest Python 3.10]: https://www.python.org/downloads/windows
