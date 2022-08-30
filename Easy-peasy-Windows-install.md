@@ -2,24 +2,40 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
 
 ## Install
 
+1. Make sure to update your NVIDIA drivers. If you're *not* using NVIDIA's
+   driver (i.e. you're using a driver package supplied by the maker of your
+   graphics card/laptop/desktop), I HIGHLY suggest that you do. Start [here][].
 1. Install [latest Python 3.10][] for Windows
-1. Install [Git for Windows][]
-1. Open Powershell/cmd.exe  
-(I highly recommend (the new-ish) [Windows Terminal][][^1])
+   1. Click through "Latest Python 3 Release - Python 3.x.x"
+   1. Scroll to the bottom and click "Windows installer (64-bit)" to download the actual installer
+   1. Run the installer
+       1. **Be sure to select "Add Python 3.x to PATH"!!!**  
+       1. Either
+          1. Select "Install Now"  
+          or
+          1. Optional, to reduce install size
+             1. Select "Customize installation" and DE-select everything EXCEPT 'pip' to reduce install size
+             1. Be sure that "Create shortcuts..." and "Add Python..." are selected
+             1. Run the install
+
+1. Install [Git for Windows][]  
+This is on a separate page, as it would make this page ridiculously long otherwise
+1. Install [Windows Terminal][]<sup id="a1">[¹](#f1)</sup>
+1. Install [Powershell 7][] with defaults (get the 'x64' version)
+1. Open Windows Terminal (you *should* be in a Powershell 7 session by default)
 1. Run the following
     1. `pip install pew`
     1. `git clone https://github.com/lstein/stable-diffusion.git`  
         You can do this in whichever directory you want; I have a directory called "Source"
         in my home dir for projects like this
     1. `cd stable-diffusion`
-    1. `pew new --python 3.10 -r requirements.txt ldm_py310`  
-        (the name ("ldm_py310") can be anything you want - I try to name
-        venvs so it's **really** obvious what they're for)
+    1. `pew new --python 3.10 -r requirements.txt ldm`  
+        (the name ("ldm") can be anything you want)
 
-        This step creates a Python "virtual environment", and installs the
-        Python libraries which stable-diffusion needs into it
+        This step creates a Python "virtual environment" and installs the
+        necessary Python libraries for stable-diffusion
 
-        Use the following for 'requirements.txt'
+        Replace the contents of 'requirements.txt' with the following
 
         ```python
         albumentations==0.4.3
@@ -28,7 +44,6 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
         imageio-ffmpeg==0.4.2
         imageio==2.9.0
         kornia==0.6.0
-        numpy==1.22
         omegaconf==2.1.1
         opencv-python==4.6.0.66
         pillow==9.2.0
@@ -44,8 +59,13 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
         git+https://github.com/openai/CLIP.git@main#egg=clip
         git+https://github.com/lstein/k-diffusion.git@master#egg=k-diffusion
         torch@https://download.pytorch.org/whl/cu113/torch-1.11.0%2Bcu113-cp310-cp310-win_amd64.whl
+        numpy@https://download.lfd.uci.edu/pythonlibs/archived/numpy-1.22.4+mkl-cp310-cp310-win_amd64.whl
         -e .
         ```
+
+    At this point, you should be in the Python virtual environment (you should
+    see a message similar to "Launching subshell in virtual environment. Type
+    'exit' to return.")
 
     1. `python scripts/preload_models.py`  
         NOTE: You really only need to do this once unless something goes **badly** wrong
@@ -56,8 +76,8 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
 1. All done! Get to prompting!  
     `winpty python scripts\dream.py`  
     (`winpty` makes the prompt history work properly under Windows)
-1. When you want to start a new session from scratch, open Powershell/cmd.exe, `cd` to
-   wherever the 'stable-diffusion' directory is, run `pew workon ldm_py310`,
+1. When you want to start a new session from scratch, open Powershell, `cd` to
+   wherever the 'stable-diffusion' directory is, run `pew workon ldm`,
    then run `winpty python scripts\dream.py`. Easy-peasy!
 
 ## Maintenance
@@ -68,15 +88,16 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
 1. When Stability.ai releases model updates, simply download the new one and
    overwrite the existing one
 
-[^1]: command.com/cmd.exe/Powershell are "shells" - text-based programs which
+<b id="f1">¹</b> command.com/cmd.exe/Powershell are "shells" - text-based programs which
     accept input and produce output. Windows Terminal and the old default
     "Windows Console Host" (which was completely invisible to users) are
     "terminals" - GUI programs which **host** shells. The equivalents outside of
     Windows, generally speaking, are bash/zsh/csh/ksh/etc. (shells) and a
-    million different terminals: xterm/konsole/iterm/kitty/etc. etc. etc.
+    million different terminals: xterm/konsole/iterm/kitty/etc. etc. etc.[↩](#a1)
 
+[here]: https://www.nvidia.com/Download/index.aspx
 [latest Python 3.10]: https://www.python.org/downloads/windows
-[CUDA Toolkit 11.3 x64 for Windows 10]: https://developer.nvidia.com/cuda-11.3.0-download-archive?target_os=Windows&target_arch=x86_64&target_version=10&target_type=exe_local
 [Git for Windows]: https://gitforwindows.org
-[Windows Terminal]: https://apps.microsoft.com/store/detail/windows-terminal/9N0DX20HK701
+[Windows Terminal]: https://aka.ms/terminal
+[Powershell 7]: https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.2#msi
 [#8 from the main Windows install instructions]: https://github.com/lstein/stable-diffusion#windows
