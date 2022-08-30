@@ -29,13 +29,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         You can do this in whichever directory you want; I have a directory called "Source"
         in my home dir for projects like this
     1. `cd stable-diffusion`
-    1. `pew new --python 3.10 -r requirements.txt ldm`  
-        (the name ("ldm") can be anything you want)
-
-        This step creates a Python "virtual environment" and installs the
-        necessary Python libraries for stable-diffusion
-
-        Replace the contents of 'requirements.txt' with the following
+    1. Replace the contents of 'requirements.txt' with the following
 
         ```python
         albumentations==0.4.3
@@ -65,6 +59,12 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         numpy@https://download.lfd.uci.edu/pythonlibs/archived/numpy-1.22.4+mkl-cp310-cp310-win_amd64.whl
         -e .
         ```
+
+        Now run `pew new --python 3.10 -r requirements.txt ldm`  
+        (the name ("ldm") can be anything you want)
+
+        This step creates a Python "virtual environment" and installs the
+        necessary Python libraries for stable-diffusion
 
     At this point, you should be in the Python virtual environment (you should
     see a message similar to "Launching subshell in virtual environment. Type
