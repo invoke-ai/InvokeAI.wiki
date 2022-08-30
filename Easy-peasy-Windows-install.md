@@ -50,6 +50,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         pudb==2019.2
         pytorch-lightning==1.4.2
         streamlit==1.12.0
+        # "transformers" doesn't seem to work...
         taming-transformers-rom1504==0.0.6
         test-tube>=0.7.5
         torch-fidelity==0.3.0
@@ -58,7 +59,9 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         transformers==4.19.2
         git+https://github.com/openai/CLIP.git@main#egg=clip
         git+https://github.com/lstein/k-diffusion.git@master#egg=k-diffusion
+        # No CUDA in PyPi builds
         torch@https://download.pytorch.org/whl/cu113/torch-1.11.0%2Bcu113-cp310-cp310-win_amd64.whl
+        # No MKL in PyPi builds (faster, more robust than OpenBLAS)
         numpy@https://download.lfd.uci.edu/pythonlibs/archived/numpy-1.22.4+mkl-cp310-cp310-win_amd64.whl
         -e .
         ```
