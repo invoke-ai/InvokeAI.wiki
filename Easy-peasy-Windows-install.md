@@ -77,11 +77,11 @@ This is on a [separate page][], as it would make this page ridiculously long oth
        it's much easier to simply move or copy the whole model into the
        'stable-diffusion' directory
 1. All done! Get to prompting!  
-    `& "C:\Program Files\Git\usr\bin\winpty.exe" python scripts\dream.pypython scripts\dream.py`  
+    `& "C:\Program Files\Git\usr\bin\winpty.exe" python scripts\dream.py`  
     (`winpty` makes the prompt history work properly under Windows)
 1. When you want to start a new session from scratch, open Powershell, `cd` to
    wherever the 'stable-diffusion' directory is, run `pew workon ldm`,
-   then run `& "C:\Program Files\Git\usr\bin\winpty.exe" python scripts\dream.pypython scripts\dream.py`. Easy-peasy!
+   then run `& "C:\Program Files\Git\usr\bin\winpty.exe" python scripts\dream.py`. Easy-peasy!
 
 ## Maintenance
 
