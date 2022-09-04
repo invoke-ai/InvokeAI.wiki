@@ -60,8 +60,8 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         git+https://github.com/lstein/k-diffusion.git@master#egg=k-diffusion
         # No CUDA in PyPi builds
         --extra-index-url https://download.pytorch.org/whl/cu113 --trusted-host https://download.pytorch.org
-        # Let pip find the latest CUDA-enabled release for this platform
-        torch
+        torch==1.11.0
+        # Same as numpy - let pip do its thing
         torchvision
         -e .
         ```
