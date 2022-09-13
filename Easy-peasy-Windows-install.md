@@ -29,45 +29,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         You can do this in whichever directory you want; I have a directory called "Source"
         in my home dir for projects like this
     1. `cd stable-diffusion`
-    1. Replace the contents of 'requirements.txt' with the following
-
-        ```python
-        albumentations==0.4.3
-        einops==0.3.0
-        huggingface-hub==0.8.1
-        imageio-ffmpeg==0.4.2
-        imageio==2.9.0
-        kornia==0.6.0
-        # pip will resolve the version which matches torch
-        numpy
-        omegaconf==2.1.1
-        opencv-python==4.6.0.66
-        pillow==9.2.0
-        pip>=22
-        pudb==2019.2
-        pytorch-lightning==1.4.2
-        streamlit==1.12.0
-        # "CompVis/taming-transformers" doesn't work
-        # ldm\models\autoencoder.py", line 6, in <module>
-        #    from taming.modules.vqvae.quantize import VectorQuantizer2 as VectorQuantizer
-        # ModuleNotFoundError
-        taming-transformers-rom1504==0.0.6
-        test-tube>=0.7.5
-        torch-fidelity==0.3.0
-        torchmetrics==0.6.0
-        transformers==4.19.2
-        git+https://github.com/openai/CLIP.git@main#egg=clip
-        git+https://github.com/lstein/k-diffusion.git@master#egg=k-diffusion
-        # No CUDA in PyPi builds
-        --extra-index-url https://download.pytorch.org/whl/cu113 --trusted-host https://download.pytorch.org
-        torch==1.11.0
-        # Same as numpy - let pip do its thing
-        torchvision
-        -e .
-        ```
-
-        Now run `pew new --python 3.10 -r requirements.txt ldm`  
-        (the name ("ldm") can be anything you want)
+    1.  Now run `pew new --python 3.10 -r requirements-lin-win-colab-CUDA.txt stable-diffusion`  
 
         This step creates a Python "virtual environment" and installs the
         necessary Python libraries for stable-diffusion
@@ -86,7 +48,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
     `& "C:\Program Files\Git\usr\bin\winpty.exe" python scripts\dream.py`  
     (`winpty` makes the prompt history work properly under Windows)
 1. When you want to start a new session from scratch, open Powershell, `cd` to
-   wherever the 'stable-diffusion' directory is, run `pew workon ldm`,
+   wherever the 'stable-diffusion' directory is, run `pew workon stable-diffusion`,
    then run `& "C:\Program Files\Git\usr\bin\winpty.exe" python scripts\dream.py`. Easy-peasy!
 
 ## Maintenance
