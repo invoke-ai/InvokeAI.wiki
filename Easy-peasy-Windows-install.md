@@ -57,7 +57,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
        test-tube
        torch-fidelity
        torchmetrics
-       transformers
+       transformers==4.21.*
        flask==2.1.3
        flask_socketio==5.3.0
        flask_cors==3.0.10
