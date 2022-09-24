@@ -84,7 +84,8 @@ This is on a [separate page][], as it would make this page ridiculously long oth
 
     1. `python scripts/preload_models.py`  
         NOTE: You really only need to do this once unless something goes **badly** wrong
-    1. Follow [#8 from the main Windows install instructions][] to download and
+    1. Follow [#8 from the main Windows install instructions][] ("Now you need to install
+       the weights for the big stable diffusion model") to download and
        place the SD model. Note that "linking" **is** possible on Windows, but
        it's much easier to simply move or copy the whole model into the
        'stable-diffusion' directory
@@ -116,4 +117,4 @@ This is on a [separate page][], as it would make this page ridiculously long oth
 [separate page]: https://github.com/lstein/stable-diffusion/wiki/Install-Git-for-Windows
 [Windows Terminal]: https://aka.ms/terminal
 [Powershell 7]: https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.2#msi
-[#8 from the main Windows install instructions]: https://github.com/lstein/stable-diffusion#windows
+[#8 from the main Windows install instructions]: https://github.com/invoke-ai/InvokeAI/blob/main/docs/installation/INSTALL_WINDOWS.md
