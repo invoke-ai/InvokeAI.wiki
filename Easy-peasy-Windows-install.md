@@ -17,6 +17,7 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
              1. Select "Customize installation" and DE-select everything EXCEPT 'pip' to reduce install size
              1. Be sure that "Create shortcuts..." and "Add Python..." are selected
              1. Run the install
+       1. Select "Disable path length limit"
 
 1. Install [Git for Windows][]  
 This is on a [separate page][], as it would make this page ridiculously long otherwise
@@ -25,11 +26,54 @@ This is on a [separate page][], as it would make this page ridiculously long oth
 1. Open Windows Terminal (you *should* be in a Powershell 7 session by default)
 1. Run the following
     1. `pip install pew`
-    1. `git clone https://github.com/lstein/stable-diffusion.git`  
+    1. `git clone https://github.com/invoke-ai/InvokeAI.git`  
         You can do this in whichever directory you want; I have a directory called "Source"
         in my home dir for projects like this
-    1. `cd stable-diffusion`
-    1.  Now run `pew new --python 3.10 -r requirements-lin-win-colab-CUDA.txt stable-diffusion`  
+    1. `cd InvokeAI`
+    1. Save the following to a file called 'requirements.txt', in the InvokeAI directory
+
+    ```pip
+       --prefer-binary
+       
+       albumentations
+       einops
+       huggingface-hub
+       imageio-ffmpeg
+       imageio
+       kornia
+       # pip will resolve the version which matches torch
+       numpy
+       omegaconf
+       opencv-python
+       pillow
+       pip>=22
+       pudb
+       pytorch-lightning
+       scikit-image>=0.19
+       streamlit
+       # "CompVis/taming-transformers" IS NOT INSTALLABLE
+       # This is a drop-in replacement
+       taming-transformers-rom1504
+       test-tube
+       torch-fidelity
+       torchmetrics
+       transformers
+       flask==2.1.3
+       flask_socketio==5.3.0
+       flask_cors==3.0.10
+       dependency_injector==4.40.0
+       eventlet
+       git+https://github.com/openai/CLIP.git@main#egg=clip
+       git+https://github.com/Birch-san/k-diffusion.git@mps#egg=k-diffusion
+       git+https://github.com/lstein/GFPGAN@fix-dark-cast-images#egg=gfpgan
+
+       # Get hardware-appropriate torch/torchvision 
+       --extra-index-url https://download.pytorch.org/whl/cu116 --trusted-host https://download.pytorch.org
+       torch
+       torchvision
+       -e .
+    ```
+    1.  Now run `pew new --python 3.10 -r requirements.txt invoke-ai`  
 
         This step creates a Python "virtual environment" and installs the
         necessary Python libraries for stable-diffusion
