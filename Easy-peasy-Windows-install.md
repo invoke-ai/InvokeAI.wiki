@@ -73,7 +73,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
        torchvision
        -e .
     ```
-    1.  Now run `pew new --python 3.10 -r requirements.txt invoke-ai`  
+    1.  Now run `pew new --python 3.10 -r requirements.txt invokeai`  
 
         This step creates a Python "virtual environment" and installs the
         necessary Python libraries for stable-diffusion
