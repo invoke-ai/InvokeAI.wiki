@@ -30,50 +30,7 @@ This is on a [separate page][], as it would make this page ridiculously long oth
         You can do this in whichever directory you want; I have a directory called "Source"
         in my home dir for projects like this
     1. `cd InvokeAI`
-    1. Save the following to a file called 'requirements.txt', in the InvokeAI directory
-
-    ```pip
-       --prefer-binary
-       
-       albumentations
-       einops
-       huggingface-hub
-       imageio-ffmpeg
-       imageio
-       kornia
-       # pip will resolve the version which matches torch
-       numpy
-       omegaconf
-       opencv-python
-       pillow
-       pip>=22
-       pudb
-       pytorch-lightning
-       scikit-image>=0.19
-       streamlit
-       # "CompVis/taming-transformers" IS NOT INSTALLABLE
-       # This is a drop-in replacement
-       taming-transformers-rom1504
-       test-tube
-       torch-fidelity
-       torchmetrics
-       transformers==4.21.*
-       flask==2.1.3
-       flask_socketio==5.3.0
-       flask_cors==3.0.10
-       dependency_injector==4.40.0
-       eventlet
-       git+https://github.com/openai/CLIP.git@main#egg=clip
-       git+https://github.com/Birch-san/k-diffusion.git@mps#egg=k-diffusion
-       git+https://github.com/lstein/GFPGAN@fix-dark-cast-images#egg=gfpgan
-
-       # Get hardware-appropriate torch/torchvision 
-       --extra-index-url https://download.pytorch.org/whl/cu116 --trusted-host https://download.pytorch.org
-       torch
-       torchvision
-       -e .
-    ```
-    1.  Now run `pew new --python 3.10 -r requirements.txt invokeai`  
+    1.  Now run `pew new --python 3.10 -r requirements-lin-win-colab-CUDA.txt invokeai`  
 
         This step creates a Python "virtual environment" and installs the
         necessary Python libraries for stable-diffusion
