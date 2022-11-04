@@ -2,6 +2,10 @@ Special thanks to [@Procyon4778](https://github.com/Procyon4778) for acting as m
 
 ## Install
 
+0. Windows **requires** LongPaths to be enabled. If you don't have Administrator rights on your machine, or don't know who does, there's not really anything we can do to help you :(
+   1. Helpful links
+      1. https://www.thewindowsclub.com/how-to-enable-or-disable-win32-long-paths-in-windows-11-10
+      1. https://www.howtogeek.com/266621/how-to-make-windows-10-accept-file-paths-over-260-characters/
 1. Make sure to update your NVIDIA drivers. If you're *not* using NVIDIA's
    driver (i.e. you're using a driver package supplied by the maker of your
    graphics card/laptop/desktop), I HIGHLY suggest that you do. Start [here][].
