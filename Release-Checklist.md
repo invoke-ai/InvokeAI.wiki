@@ -2,7 +2,12 @@
 
 ## Initial Steps
 
-1. (optional) Create a release branch and create a pull request for it against `main`.
+1. Make a developer call-out for PRs to merge. Merge and test. 
+1. Build the front end with `cd invokeai/frontend/web; yarn vite build`
+1. Add and commit any new `.js` files that were created by yarn buid.
+
+## Prepare release branch
+1. Create a release branch and create a pull request for it against `main`.
    * This is not strictly necessary, but I have found that during the pre-release testing process multiple small bugs are uncovered. Having an unprotected branch available to push changes to allows you to iterate more rapidly. Otherwise all individual changes will need to go through the PR review and testing process.
 2. Edit the file `invokeai/version/invokeai_version.py` to bring the InvokeAI version up to the desired release number. I refer to https://peps.python.org/pep-0440/ for the accepted formats
 2. Enter the directory `installer`
@@ -12,6 +17,10 @@
       * If you agree, it will commit any uncommitted changes, tag with the semantic tag `vX.X.X` (based on `_version.py`), and also add the tag `v3.0-latest`. The latter is hard-coded in the script, and is designed for updates. If you call `create_installer.sh` a second time after making further changes without changing the version tag, the tag will be ***moved*** to HEAD, so be aware.
     * It builds a wheel of the entire InvokeAI distribution
     * It packs the wheel up into a zip file named `InvokeAI-installer-<version>.zip`
+3. Test the zip file
+    * Unzip it to a temporary directory
+    * Run its `install.sh` script
+    * Do basic checking that root directory is created, starter models are installed, and then web server starts up and can generate images.
 3. If you are happy with what `create_installer.sh` did, do `push origin` and `push origin --tags`. The script does **not** push for you.
 3. Go to the [InvokeAI Releases Page](https://github.com/invoke-ai/InvokeAI/releases) and push the _Draft New Release_ button.
 4. You will be prompted to select or create a tag for the release. Select the one chosen in step (2).
