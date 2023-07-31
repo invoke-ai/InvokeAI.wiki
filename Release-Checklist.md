@@ -4,14 +4,14 @@
 
 1. (optional) Create a release branch and create a pull request for it against `main`.
    * This is not strictly necessary, but I have found that during the pre-release testing process multiple small bugs are uncovered. Having an unprotected branch available to push changes to allows you to iterate more rapidly. Otherwise all individual changes will need to go through the PR review and testing process.
-2. Edit the file `ldm/invoke/_version.py` to bring the InvokeAI version up to the desired release number.
+2. Edit the file `invokeai/version/invokeai_version.py` to bring the InvokeAI version up to the desired release number. I refer to https://peps.python.org/pep-0440/ for the accepted formats
 2. Enter the directory `installer`
 2. Deactivate any active virtual environment (the next step will complain if you don't)
 2. Run `create_installer.sh` from within its directory. It does four things:
     * It asks you whether you wish to tag the current with the release number.
-      * If you agree, it will commit any uncommitted changes, tag with the semantic tag `vX.X.X` (based on `_version.py`), and also add the tag `v2.3-latest`. The latter is hard-coded in the script, and is designed for updates. When a user calls `update-invokeai` it will offer the option of updating to `v2.3-latest`, wherever it happens to be.
+      * If you agree, it will commit any uncommitted changes, tag with the semantic tag `vX.X.X` (based on `_version.py`), and also add the tag `v3.0-latest`. The latter is hard-coded in the script, and is designed for updates. If you call `create_installer.sh` a second time after making further changes without changing the version tag, the tag will be ***moved*** to HEAD, so be aware.
     * It builds a wheel of the entire InvokeAI distribution
-    * It packs the wheel up into a zip file named `InvokeAI-installer-v2.3.0.zip`
+    * It packs the wheel up into a zip file named `InvokeAI-installer-<version>.zip`
 3. If you are happy with what `create_installer.sh` did, do `push origin` and `push origin --tags`. The script does **not** push for you.
 3. Go to the [InvokeAI Releases Page](https://github.com/invoke-ai/InvokeAI/releases) and push the _Draft New Release_ button.
 4. You will be prompted to select or create a tag for the release. Select the one chosen in step (2).
@@ -30,11 +30,10 @@ Iterate this process until you are ready to finalize the release.
 
 Approve the release branch's PR and merge into `main`. Now, working in the `main` branch:
 
-1. Set the PATCH variable to an empty string in `create_installer.sh`. This will create a tag named `vX.X.X` without the candidate patch level.
-2. Run `create_installer.sh` to do the final tagging and zip file generation.
-3. Open the pre-release page in edit mode and upload the final zip files.
-4. Uncheck _Set as pre-release` and check `Set as the latest release`.
-5. Save, and the release is done!
+1. Run `create_installer.sh` to do the final tagging and zip file generation.
+2. Open the pre-release page in edit mode and upload the final zip files.
+3. Uncheck _Set as pre-release` and check `Set as the latest release`.
+4. Save, and the release is done!
 
 ## Publicity
 
