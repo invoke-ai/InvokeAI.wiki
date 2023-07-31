@@ -21,6 +21,8 @@
     * Unzip it to a temporary directory
     * Run its `install.sh` script
     * Do basic checking that root directory is created, starter models are installed, and then web server starts up and can generate images.
+
+## Upload Release (candidate) to GitHub
 3. If you are happy with what `create_installer.sh` did, do `push origin` and `push origin --tags`. The script does **not** push for you.
 3. Go to the [InvokeAI Releases Page](https://github.com/invoke-ai/InvokeAI/releases) and push the _Draft New Release_ button.
 4. You will be prompted to select or create a tag for the release. Select the one chosen in step (2).
