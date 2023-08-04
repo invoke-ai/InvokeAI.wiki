@@ -53,3 +53,8 @@ Approve the release branch's PR and merge into `main`. Now, working in the `main
 3. Produce and release a YouTube video, if appropriate.
 
 
+## Post Release Step (new!)
+
+1. On the `main` branch, bump up the version number to X.Y.Za1 to indicate that this is now an alpha release. If you don't do this, then people who try to update to `main` will not get the most recent version because of pip's version checking logic.
+
+
