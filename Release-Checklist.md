@@ -5,6 +5,7 @@
 1. Make a developer call-out for PRs to merge. Merge and test. 
 1. Build the front end with `cd invokeai/frontend/web; yarn vite build`
 1. Add and commit any new `.js` files that were created by yarn buid.
+1. Run "black"
 
 ## Prepare release branch
 1. Create a release branch and create a pull request for it against `main`.
