@@ -16,7 +16,7 @@
 2. Deactivate any active virtual environment (the next step will complain if you don't)
 2. Run `create_installer.sh` from within its directory. It does four things:
     * It asks you whether you wish to tag the current with the release number.
-      * If you agree, it will commit any uncommitted changes, tag with the semantic tag `vX.X.X` (based on `_version.py`), and also add the tag `v3.0-latest`. The latter is hard-coded in the script, and is designed for updates. If you call `create_installer.sh` a second time after making further changes without changing the version tag, the tag will be ***moved*** to HEAD, so be aware.
+      * If you agree, it will commit any uncommitted changes, tag with the semantic tag `vX.X.X` (based on `_version.py`), and also add the tag `v3-latest`. The latter is hard-coded in the script, and is designed for updates. If you call `create_installer.sh` a second time after making further changes without changing the version tag, the tag will be ***moved*** to HEAD, so be aware.
     * It builds a wheel of the entire InvokeAI distribution
     * It packs the wheel up into a zip file named `InvokeAI-installer-<version>.zip`
 3. Test the zip file
