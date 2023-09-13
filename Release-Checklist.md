@@ -47,7 +47,7 @@ Approve the release branch's PR and merge into `main`. Now, working in the `main
 2. Merge to `main` (important!). This will move the tag to main as well.
 3. Open the pre-release page in edit mode and upload the final zip files.
 4. Choose the final tag from the popup menu.
-5. Uncheck _Set as pre-release` and check `Set as the latest release`.
+5. Uncheck `Set as pre-release` and check `Set as the latest release`.
 6. Save, and the release is done!
 
 ## Publicity
