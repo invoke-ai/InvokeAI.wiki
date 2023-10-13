@@ -11,6 +11,7 @@
 ## Prepare release branch
 1. Create a release branch and create a pull request for it against `main`.
    * This is not strictly necessary, but I have found that during the pre-release testing process multiple small bugs are uncovered. Having an unprotected branch available to push changes to allows you to iterate more rapidly. Otherwise all individual changes will need to go through the PR review and testing process.
+   * If the branch starts with `release/`, as in `release/4.0.0`, then you can release the branch directly and it will be uploaded to PyPi. Otherwise, the branch must be merged into `main` and the release performed from a tag on that branch.
 2. Edit the file `invokeai/version/invokeai_version.py` to bring the InvokeAI version up to the desired release number. I refer to https://peps.python.org/pep-0440/ for the accepted formats
 2. Enter the directory `installer`
 2. Deactivate any active virtual environment (the next step will complain if you don't)
@@ -39,7 +40,21 @@ When a change has been made to the release branch, bump up the version number in
 
 Iterate this process until you are ready to finalize the release.
 
-## Final Release
+## Final Release from the Release Branch
+
+If you named the branch `release/<something>` then you can release it directly:
+
+1. Update the version number to what you want to see in the release.
+2. Tag and build the zip file.
+3. Commit and `push --tags.`
+4. Upload the release zip file to the release page.
+5. Update the tag to use in the release page.
+6. Change the "pre-release" checkbox to "latest release"
+7. Push the green button.
+
+## Final Release from the Main Branch
+
+Alternatively you can release from `main` (this was the traditional way of doing it). 
 
 Approve the release branch's PR and merge into `main`. Now, working in the `main` branch:
 
