@@ -3,9 +3,7 @@
 ## Initial Steps
 
 1. Make a developer call-out for PRs to merge. Merge and test. 
-1. Build the front end with `cd invokeai/frontend/web; yarn vite build`
-1. Add and commit any new `.js` files that were created by yarn buid.
-1. Run "black"
+1. Run "make ruff"
 1. Run "pytest tests"
 
 ## Prepare release branch
@@ -13,20 +11,15 @@
    * This is not strictly necessary, but I have found that during the pre-release testing process multiple small bugs are uncovered. Having an unprotected branch available to push changes to allows you to iterate more rapidly. Otherwise all individual changes will need to go through the PR review and testing process.
    * **New** If the branch starts with `release/`, as in `release/4.0.0`, then you can release the branch directly and it will be uploaded to PyPi. Otherwise, the branch must be merged into `main` and the release performed from a tag on that branch.
 2. Edit the file `invokeai/version/invokeai_version.py` to bring the InvokeAI version up to the desired release number. I refer to https://peps.python.org/pep-0440/ for the accepted formats
-2. Enter the directory `installer`
 2. Deactivate any active virtual environment (the next step will complain if you don't)
-2. Run `create_installer.sh` from within its directory. It does four things:
-    * It asks you whether you wish to tag the current with the release number.
-      * If you agree, it will commit any uncommitted changes, tag with the semantic tag `vX.X.X` (based on `_version.py`), and also add the tag `v3-latest`. The latter is hard-coded in the script, and is designed for updates. If you call `create_installer.sh` a second time after making further changes without changing the version tag, the tag will be ***moved*** to HEAD, so be aware.
-    * It builds a wheel of the entire InvokeAI distribution
-    * It packs the wheel up into a zip file named `InvokeAI-installer-<version>.zip`
+2. Run `make installer-zip`. This will build the frontend, build a wheel of the entire InvokeAI distribution, and then package the wheel into a .zip file with the installer script.
 3. Test the zip file
     * Unzip it to a temporary directory
     * Run its `install.sh` script
     * Do basic checking that root directory is created, starter models are installed, and then web server starts up and can generate images.
 
 ## Upload Release (candidate) to GitHub
-3. If you are happy with what `create_installer.sh` did, do `push origin` and `push origin --tags`. The script does **not** push for you.
+3. When satisfied with the installer, tag this commit with `make tag-release`. Note that if there is already a tag with the same version number, this script will delete the old tag and create a new one on the current commit. These operations directly affect the GitHub repository, so be careful!
 3. Go to the [InvokeAI Releases Page](https://github.com/invoke-ai/InvokeAI/releases) and push the _Draft New Release_ button.
 4. You will be prompted to select or create a tag for the release. Select the one chosen in step (2).
 5. Write the release notes. There is a GitHub button labeled _Generate release notes_ that will automatically insert the changelog and new contributors. I use this to generate the bottom half of the release notes, and the tried and true method of cutting and pasting from the previous release notes to write the intro.
@@ -45,8 +38,8 @@ Iterate this process until you are ready to finalize the release.
 If you named the branch `release/<something>` then you can release it directly:
 
 1. Update the version number to what you want to see in the release.
-2. Tag and build the zip file.
-3. Commit and `push --tags.`
+2. Build the zip file as before
+3. Tag the commit as before
 4. Upload the release zip file to the release page.
 5. Update the tag to use in the release page.
 6. Change the "pre-release" checkbox to "latest release"
