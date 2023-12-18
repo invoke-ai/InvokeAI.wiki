@@ -24,7 +24,7 @@
 4. You will be prompted to select or create a tag for the release. Select the one chosen in step (2).
 5. Write the release notes. There is a GitHub button labeled _Generate release notes_ that will automatically insert the changelog and new contributors. I use this to generate the bottom half of the release notes, and the tried and true method of cutting and pasting from the previous release notes to write the intro.
 6. Upload the zip file created in step 4 into the Assets section of the release notes. I also like to upload them into the body of the release notes, since it can be hard for users to find the Assets section.
-7. Start the PyPi release workflow in the "Actions" section of the InvokeAI repository. **Double check the correct branch is being used to upload to PyPi**. 
+7. Start the PyPi release workflow in the `Actions` section of the InvokeAI repository. **Double check the correct branch is being used to upload to PyPi**. 
 7. Check the _Set as a pre-release_ and _Create discussion item` checkboxes at the bottom of the release page, and Save.
 8. Announce the pre-release in Discussion and Discord.
 
